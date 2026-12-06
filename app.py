@@ -18,7 +18,7 @@ from modules.testing import show_testing
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title=f"{APP_TITLE} | Enterprise Finance",
+    page_title="FinanceFlow | Enterprise Finance",
     page_icon="💼",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -26,252 +26,264 @@ st.set_page_config(
 
 
 # --------------------------------------------------
-# DATABASE INITIALIZATION
+# HIDE STREAMLIT DEFAULT TOP BAR AND FOOTER
+# --------------------------------------------------
+
+st.markdown(
+    """
+    <style>
+
+    /* Hide Streamlit header */
+    header[data-testid="stHeader"] {
+        display: none !important;
+    }
+
+    /* Hide toolbar */
+    [data-testid="stToolbar"] {
+        display: none !important;
+    }
+
+    /* Hide Deploy button */
+    [data-testid="stDeployButton"] {
+        display: none !important;
+    }
+
+    /* Hide Main Menu */
+    #MainMenu {
+        visibility: hidden !important;
+    }
+
+    /* Hide footer */
+    footer {
+        visibility: hidden !important;
+    }
+
+    /* Hide Streamlit decoration */
+    [data-testid="stDecoration"] {
+        display: none !important;
+    }
+
+    /* Hide status widget */
+    [data-testid="stStatusWidget"] {
+        display: none !important;
+    }
+
+    /* Main application background */
+    .stApp {
+        background-color: #FFFFFF;
+        color: #172033;
+    }
+
+    /* Main content spacing */
+    .block-container {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        max-width: 1500px;
+    }
+
+    /* Sidebar */
+    section[data-testid="stSidebar"] {
+        background-color: #F8FAFC;
+        border-right: 1px solid #E5E7EB;
+    }
+
+    section[data-testid="stSidebar"] * {
+        color: #172033;
+    }
+
+    /* Main headings */
+    h1, h2, h3 {
+        color: #111827 !important;
+        font-weight: 700 !important;
+    }
+
+    /* Paragraphs */
+    p, label, span {
+        color: #374151;
+    }
+
+    /* Metric cards */
+    [data-testid="stMetric"] {
+        background-color: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Buttons */
+    .stButton > button {
+        background-color: #172554;
+        color: #FFFFFF !important;
+        border: none;
+        border-radius: 7px;
+        padding: 8px 18px;
+        font-weight: 600;
+    }
+
+    .stButton > button:hover {
+        background-color: #1E40AF;
+        color: #FFFFFF !important;
+        border: none;
+    }
+
+    /* Input fields */
+    .stTextInput input,
+    .stNumberInput input,
+    .stDateInput input,
+    .stSelectbox div[data-baseweb="select"] {
+        border-radius: 7px;
+    }
+
+    /* Dataframes */
+    [data-testid="stDataFrame"] {
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+    }
+
+    /* Horizontal separators */
+    hr {
+        border-color: #E5E7EB;
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# --------------------------------------------------
+# INITIALIZE DATABASE
 # --------------------------------------------------
 
 initialize_database()
 
 
 # --------------------------------------------------
-# CUSTOM CSS
-# WHITE BACKGROUND + BOLD BLACK TEXT
-# --------------------------------------------------
-
-st.markdown("""
-<style>
-
-/* Application background */
-.stApp,
-[data-testid="stAppViewContainer"],
-[data-testid="stMain"] {
-    background-color: #FFFFFF !important;
-    color: #111111 !important;
-}
-
-/* Typography */
-html, body, p, label, span {
-    font-family: Arial, sans-serif;
-}
-
-/* Headings */
-h1, h2, h3, h4, h5, h6 {
-    color: #111111 !important;
-    font-weight: 800 !important;
-}
-
-/* Text */
-p, label {
-    color: #222222;
-    font-weight: 600;
-}
-
-/* Sidebar */
-section[data-testid="stSidebar"] {
-    background-color: #FFFFFF !important;
-    border-right: 1px solid #E5E7EB;
-}
-
-section[data-testid="stSidebar"] * {
-    color: #111111 !important;
-}
-
-section[data-testid="stSidebar"] label {
-    font-weight: 700 !important;
-}
-
-/* Sidebar navigation */
-section[data-testid="stSidebar"] [role="radiogroup"] label {
-    background-color: #FFFFFF;
-    border-radius: 7px;
-    padding: 8px 10px;
-    margin-bottom: 5px;
-    font-weight: 700 !important;
-}
-
-/* Buttons */
-.stButton > button {
-    background-color: #FFFFFF;
-    color: #111111;
-    border: 1px solid #D1D5DB;
-    border-radius: 8px;
-    font-weight: 800;
-    padding: 8px 18px;
-}
-
-.stButton > button:hover {
-    background-color: #F3F4F6;
-    border-color: #111111;
-    color: #000000;
-}
-
-/* Input fields */
-.stTextInput input,
-.stNumberInput input,
-.stDateInput input,
-.stTextArea textarea {
-    background-color: #FFFFFF;
-    color: #111111;
-    border: 1px solid #D1D5DB;
-    border-radius: 7px;
-    font-weight: 600;
-}
-
-/* Select boxes */
-.stSelectbox div[data-baseweb="select"],
-.stMultiSelect div[data-baseweb="select"] {
-    background-color: #FFFFFF;
-    color: #111111;
-}
-
-/* Metric cards */
-[data-testid="stMetric"] {
-    background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    border-radius: 10px;
-    padding: 18px;
-}
-
-[data-testid="stMetricLabel"] {
-    color: #333333 !important;
-    font-weight: 700 !important;
-}
-
-[data-testid="stMetricValue"] {
-    color: #000000 !important;
-    font-weight: 800 !important;
-}
-
-/* Dataframes */
-[data-testid="stDataFrame"] {
-    background-color: #FFFFFF;
-}
-
-/* Tables */
-[data-testid="stTable"] {
-    background-color: #FFFFFF;
-    color: #111111;
-}
-
-/* Expanders */
-[data-testid="stExpander"] {
-    background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    border-radius: 8px;
-}
-
-/* Alerts */
-[data-testid="stAlert"] {
-    border-radius: 8px;
-}
-
-/* Dividers */
-hr {
-    border-color: #E5E7EB;
-}
-
-/* FinanceFlow header */
-.finance-header {
-    background-color: #FFFFFF;
-    padding: 5px 0 15px 0;
-    border-bottom: 2px solid #E5E7EB;
-    margin-bottom: 20px;
-}
-
-.finance-title {
-    color: #000000;
-    font-size: 30px;
-    font-weight: 900;
-    margin-bottom: 3px;
-}
-
-.finance-subtitle {
-    color: #555555;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-/* Footer */
-.finance-footer {
-    border-top: 1px solid #E5E7EB;
-    padding-top: 12px;
-    margin-top: 35px;
-    color: #666666;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-</style>
-""", unsafe_allow_html=True)
-
-
-# --------------------------------------------------
-# SIDEBAR
+# SIDEBAR BRANDING
 # --------------------------------------------------
 
 with st.sidebar:
 
-    st.markdown("""
-    <div style="padding: 10px 0 20px 0;">
-        <h1 style="font-size:27px; font-weight:900; margin-bottom:0;">
-            💼 FinanceFlow
-        </h1>
-        <p style="font-size:12px; font-weight:700; color:#666666;">
-            ENTERPRISE FINANCE SYSTEM
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div style="padding: 12px 4px 20px 4px;">
+
+            <h1 style="
+                font-size: 29px;
+                font-weight: 800;
+                color: #172554;
+                margin-bottom: 0;
+            ">
+                FinanceFlow
+            </h1>
+
+            <p style="
+                font-size: 12px;
+                color: #64748B;
+                margin-top: 4px;
+            ">
+                ENTERPRISE FINANCE MANAGEMENT
+            </p>
+
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
     st.divider()
 
-    st.markdown("### NAVIGATION")
-
-    pages = [
-        "Dashboard",
-        "General Ledger",
-        "Accounts Payable",
-        "Accounts Receivable",
-        "Billing Management",
-        "Payroll Accounting",
-        "Finance Integration",
-        "Testing & Controls"
-    ]
+    st.markdown(
+        """
+        <p style="
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748B;
+            letter-spacing: 1px;
+        ">
+            MAIN MENU
+        </p>
+        """,
+        unsafe_allow_html=True
+    )
 
     selected_page = st.radio(
-        "Select Module",
-        pages,
+        "Navigation",
+        [
+            "Dashboard",
+            "General Ledger",
+            "Accounts Payable",
+            "Accounts Receivable",
+            "Billing Management",
+            "Payroll Accounting",
+            "Finance Integration",
+            "Testing & Controls"
+        ],
         label_visibility="collapsed"
     )
 
     st.divider()
 
-    st.markdown("### COMPANY INFORMATION")
+    st.markdown(
+        f"""
+        <div style="
+            padding: 10px;
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+        ">
+            <p style="
+                font-size: 11px;
+                color: #64748B;
+                margin-bottom: 4px;
+            ">
+                COMPANY
+            </p>
 
-    st.markdown(f"""
-    **Company:** {COMPANY_NAME}
-
-    **Company Code:** ABC1
-
-    **Currency:** INR
-
-    **System:** FinanceFlow Simulator
-    """)
-
-    st.divider()
-
-    st.caption("Version 1.0.0")
-    st.caption("Independent Finance Process Simulator")
+            <p style="
+                font-size: 14px;
+                font-weight: 700;
+                color: #172033;
+                margin-bottom: 0;
+            ">
+                {COMPANY_NAME}
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 # --------------------------------------------------
-# MAIN HEADER
+# MAIN APPLICATION HEADER
 # --------------------------------------------------
 
-st.markdown(f"""
-<div class="finance-header">
-    <div class="finance-title">{APP_TITLE}</div>
-    <div class="finance-subtitle">{APP_SUBTITLE}</div>
-</div>
-""", unsafe_allow_html=True)
+st.markdown(
+    f"""
+    <div style="
+        padding-bottom: 15px;
+        border-bottom: 1px solid #E5E7EB;
+        margin-bottom: 25px;
+    ">
+        <h1 style="
+            font-size: 30px;
+            color: #111827;
+            margin-bottom: 5px;
+        ">
+            {selected_page}
+        </h1>
+
+        <p style="
+            font-size: 14px;
+            color: #64748B;
+            margin-bottom: 0;
+        ">
+            {APP_SUBTITLE}
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 
 # --------------------------------------------------
@@ -304,15 +316,24 @@ elif selected_page == "Testing & Controls":
 
 
 # --------------------------------------------------
-# FOOTER
+# APPLICATION FOOTER
 # --------------------------------------------------
 
-st.markdown("""
-<div class="finance-footer">
-    FinanceFlow | Enterprise Finance Process Simulator
+st.markdown(
+    """
     <br>
-    Built with Python, Streamlit, SQLite and SQL
-    <br>
-    Educational portfolio project. Not an actual SAP system.
-</div>
-""", unsafe_allow_html=True)
+    <hr>
+
+    <div style="
+        text-align: center;
+        padding: 12px;
+        color: #94A3B8;
+        font-size: 11px;
+    ">
+        FinanceFlow | Enterprise Finance & SAP FI Process Simulator
+        <br>
+        Educational demonstration project. Not an actual SAP product.
+    </div>
+    """,
+    unsafe_allow_html=True
+)
