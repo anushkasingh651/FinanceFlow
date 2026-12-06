@@ -13,9 +13,9 @@ from modules.integration import show_integration
 from modules.testing import show_testing
 
 
-# ---------------------------------------------------------
+# =========================================================
 # PAGE CONFIGURATION
-# ---------------------------------------------------------
+# =========================================================
 
 st.set_page_config(
     page_title="FinanceFlow | Enterprise Finance",
@@ -25,84 +25,88 @@ st.set_page_config(
 )
 
 
-# ---------------------------------------------------------
-# GLOBAL CSS - WHITE BACKGROUND + BOLD TEXT
-# ---------------------------------------------------------
+# =========================================================
+# GLOBAL CSS
+# WHITE BACKGROUND + BOLD TYPOGRAPHY
+# =========================================================
 
 st.markdown(
     """
     <style>
 
-    /* Main application background */
-    .stApp {
+    /* =========================================
+       APPLICATION BACKGROUND
+    ========================================= */
+
+    html,
+    body,
+    .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    [data-testid="stMainBlockContainer"] {
         background-color: #FFFFFF !important;
         color: #172033 !important;
     }
 
-    [data-testid="stAppViewContainer"] {
-        background-color: #FFFFFF !important;
+    .block-container {
+        padding-top: 1.5rem !important;
+        padding-bottom: 2rem !important;
     }
 
-    [data-testid="stMain"] {
-        background-color: #FFFFFF !important;
+
+    /* =========================================
+       HIDE STREAMLIT TOP BAR
+    ========================================= */
+
+    header[data-testid="stHeader"] {
+        display: none !important;
+        height: 0 !important;
+        visibility: hidden !important;
     }
 
-    [data-testid="stMainBlockContainer"] {
-        background-color: #FFFFFF !important;
-        padding-top: 2rem;
-        padding-bottom: 2rem;
+    [data-testid="stToolbar"] {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
     }
 
-    /* Sidebar background */
-    [data-testid="stSidebar"] {
-        background-color: #FFFFFF !important;
-        border-right: 1px solid #E5E7EB;
+    [data-testid="stDecoration"] {
+        display: none !important;
     }
 
+    [data-testid="stStatusWidget"] {
+        display: none !important;
+    }
+
+    [data-testid="stDeployButton"] {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    #MainMenu {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    footer {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+
+    /* =========================================
+       SIDEBAR
+    ========================================= */
+
+    [data-testid="stSidebar"],
     [data-testid="stSidebar"] > div:first-child {
         background-color: #FFFFFF !important;
     }
 
-    /* General text */
-    html,
-    body,
-    [class*="css"],
-    p,
-    label,
-    span,
-    div {
-        font-weight: 600;
+    [data-testid="stSidebar"] {
+        border-right: 1px solid #E5E7EB !important;
     }
 
-    /* Main headings */
-    h1 {
-        color: #111827 !important;
-        font-weight: 800 !important;
-        font-size: 2rem !important;
-    }
-
-    h2 {
-        color: #172033 !important;
-        font-weight: 800 !important;
-    }
-
-    h3 {
-        color: #172033 !important;
-        font-weight: 750 !important;
-    }
-
-    h4, h5, h6 {
-        color: #172033 !important;
-        font-weight: 700 !important;
-    }
-
-    /* Paragraphs and normal text */
-    p {
-        color: #374151 !important;
-        font-weight: 600 !important;
-    }
-
-    /* Sidebar text */
     [data-testid="stSidebar"] p,
     [data-testid="stSidebar"] span,
     [data-testid="stSidebar"] label {
@@ -110,20 +114,64 @@ st.markdown(
         font-weight: 700 !important;
     }
 
-    /* Sidebar navigation */
+
+    /* =========================================
+       HEADINGS
+    ========================================= */
+
+    h1 {
+        color: #111827 !important;
+        font-size: 28px !important;
+        font-weight: 900 !important;
+    }
+
+    h2 {
+        color: #111827 !important;
+        font-weight: 800 !important;
+    }
+
+    h3 {
+        color: #172033 !important;
+        font-weight: 800 !important;
+    }
+
+    h4, h5, h6 {
+        color: #172033 !important;
+        font-weight: 750 !important;
+    }
+
+
+    /* =========================================
+       GENERAL TEXT
+    ========================================= */
+
+    p, label {
+        color: #374151 !important;
+        font-weight: 600 !important;
+    }
+
+
+    /* =========================================
+       SIDEBAR NAVIGATION
+    ========================================= */
+
     [data-testid="stSidebar"] [role="radiogroup"] label {
-        background-color: #FFFFFF;
-        border-radius: 8px;
-        padding: 8px 10px;
-        margin-bottom: 5px;
+        background-color: #FFFFFF !important;
+        border-radius: 8px !important;
+        padding: 8px 10px !important;
+        margin-bottom: 5px !important;
         font-weight: 700 !important;
     }
 
     [data-testid="stSidebar"] [role="radiogroup"] label:hover {
-        background-color: #F3F4F6;
+        background-color: #F3F4F6 !important;
     }
 
-    /* Buttons */
+
+    /* =========================================
+       BUTTONS
+    ========================================= */
+
     .stButton > button {
         background-color: #172033 !important;
         color: #FFFFFF !important;
@@ -139,7 +187,11 @@ st.markdown(
         border-color: #26364F !important;
     }
 
-    /* Input fields */
+
+    /* =========================================
+       INPUT FIELDS
+    ========================================= */
+
     .stTextInput input,
     .stNumberInput input,
     .stDateInput input,
@@ -151,7 +203,11 @@ st.markdown(
         font-weight: 600 !important;
     }
 
-    /* Select boxes */
+
+    /* =========================================
+       SELECT BOXES
+    ========================================= */
+
     [data-baseweb="select"] > div {
         background-color: #FFFFFF !important;
         color: #172033 !important;
@@ -159,13 +215,17 @@ st.markdown(
         font-weight: 700 !important;
     }
 
-    /* Metric cards */
+
+    /* =========================================
+       METRIC CARDS
+    ========================================= */
+
     [data-testid="stMetric"] {
         background-color: #FFFFFF !important;
         border: 1px solid #E5E7EB !important;
         border-radius: 10px !important;
         padding: 16px !important;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
     }
 
     [data-testid="stMetricLabel"] {
@@ -178,13 +238,21 @@ st.markdown(
         font-weight: 800 !important;
     }
 
-    /* Dataframes and tables */
+
+    /* =========================================
+       TABLES
+    ========================================= */
+
     [data-testid="stDataFrame"],
     [data-testid="stTable"] {
         background-color: #FFFFFF !important;
     }
 
-    /* Tabs */
+
+    /* =========================================
+       TABS
+    ========================================= */
+
     .stTabs [data-baseweb="tab"] {
         color: #374151 !important;
         font-weight: 700 !important;
@@ -195,50 +263,24 @@ st.markdown(
         font-weight: 800 !important;
     }
 
-    /* Expanders */
+
+    /* =========================================
+       EXPANDERS
+    ========================================= */
+
     [data-testid="stExpander"] {
         background-color: #FFFFFF !important;
         border: 1px solid #E5E7EB !important;
         border-radius: 8px !important;
     }
 
-    /* Dividers */
+
+    /* =========================================
+       DIVIDERS
+    ========================================= */
+
     hr {
         border-color: #E5E7EB !important;
-    }
-
-    /* Hide Streamlit header and controls */
-    header[data-testid="stHeader"] {
-        display: none !important;
-    }
-
-    [data-testid="stToolbar"] {
-        display: none !important;
-    }
-
-    [data-testid="stDeployButton"] {
-        display: none !important;
-    }
-
-    #MainMenu {
-        visibility: hidden !important;
-    }
-
-    footer {
-        visibility: hidden !important;
-    }
-
-    [data-testid="stDecoration"] {
-        display: none !important;
-    }
-
-    [data-testid="stStatusWidget"] {
-        display: none !important;
-    }
-
-    /* Remove unnecessary top padding */
-    .block-container {
-        padding-top: 1.5rem !important;
     }
 
     </style>
@@ -247,9 +289,9 @@ st.markdown(
 )
 
 
-# ---------------------------------------------------------
+# =========================================================
 # DATABASE INITIALIZATION
-# ---------------------------------------------------------
+# =========================================================
 
 @st.cache_resource
 def setup_database():
@@ -266,12 +308,13 @@ except Exception as error:
     st.stop()
 
 
-# ---------------------------------------------------------
+# =========================================================
 # SIDEBAR
-# ---------------------------------------------------------
+# =========================================================
 
 with st.sidebar:
 
+    # BRANDING
     st.markdown(
         """
         <div style="
@@ -282,19 +325,10 @@ with st.sidebar:
                 color: #111827;
                 font-size: 25px;
                 font-weight: 900;
-                margin-bottom: 2px;
+                margin-bottom: 0;
             ">
                 💼 FinanceFlow
             </h2>
-
-            <p style="
-                color: #6B7280;
-                font-size: 12px;
-                font-weight: 700;
-                margin-top: 0;
-            ">
-                ENTERPRISE FINANCE MANAGEMENT
-            </p>
         </div>
         """,
         unsafe_allow_html=True
@@ -302,6 +336,7 @@ with st.sidebar:
 
     st.write("")
 
+    # MENU LABEL
     st.markdown(
         """
         <p style="
@@ -316,6 +351,7 @@ with st.sidebar:
         unsafe_allow_html=True
     )
 
+    # NAVIGATION
     pages = {
         "📊 Dashboard": show_dashboard,
         "📒 General Ledger": show_general_ledger,
@@ -336,6 +372,7 @@ with st.sidebar:
     st.write("")
     st.write("")
 
+    # COMPANY INFORMATION
     st.markdown(
         f"""
         <div style="
@@ -344,6 +381,7 @@ with st.sidebar:
             border-radius: 9px;
             padding: 12px;
         ">
+
             <p style="
                 font-size: 11px;
                 color: #6B7280;
@@ -356,7 +394,7 @@ with st.sidebar:
             <p style="
                 font-size: 14px;
                 color: #111827;
-                margin-bottom: 8px;
+                margin-bottom: 12px;
                 font-weight: 800;
             ">
                 {COMPANY_NAME}
@@ -365,7 +403,7 @@ with st.sidebar:
             <p style="
                 font-size: 11px;
                 color: #6B7280;
-                margin-bottom: 3px;
+                margin-bottom: 4px;
                 font-weight: 700;
             ">
                 SYSTEM STATUS
@@ -379,6 +417,7 @@ with st.sidebar:
             ">
                 ● System Online
             </p>
+
         </div>
         """,
         unsafe_allow_html=True
@@ -390,9 +429,9 @@ with st.sidebar:
     st.caption("SAP S/4HANA-inspired Finance Simulator")
 
 
-# ---------------------------------------------------------
-# MAIN APPLICATION HEADER
-# ---------------------------------------------------------
+# =========================================================
+# MAIN HEADER
+# =========================================================
 
 st.markdown(
     f"""
@@ -402,6 +441,7 @@ st.markdown(
         border-bottom: 1px solid #E5E7EB;
         margin-bottom: 22px;
     ">
+
         <h1 style="
             color: #111827;
             font-size: 28px;
@@ -417,26 +457,27 @@ st.markdown(
             font-weight: 700;
             margin-bottom: 0;
         ">
-            {APP_SUBTITLE}
+            Enterprise Finance Management System
         </p>
+
     </div>
     """,
     unsafe_allow_html=True
 )
 
 
-# ---------------------------------------------------------
+# =========================================================
 # PAGE ROUTING
-# ---------------------------------------------------------
+# =========================================================
 
 page_function = pages[selected_page]
 
 page_function()
 
 
-# ---------------------------------------------------------
+# =========================================================
 # FOOTER
-# ---------------------------------------------------------
+# =========================================================
 
 st.markdown(
     """
