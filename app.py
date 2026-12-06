@@ -1,6 +1,6 @@
 import streamlit as st
 
-from config import APP_TITLE, APP_SUBTITLE, COMPANY_NAME
+from config import COMPANY_NAME
 from database.db import initialize_database
 
 from modules.dashboard import show_dashboard
@@ -13,33 +13,27 @@ from modules.integration import show_integration
 from modules.testing import show_testing
 
 
-# =========================================================
+# =====================================================
 # PAGE CONFIGURATION
-# =========================================================
+# =====================================================
 
 st.set_page_config(
-    page_title="FinanceFlow | Enterprise Finance",
+    page_title="FinanceFlow",
     page_icon="💼",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 
-# =========================================================
-# GLOBAL CSS
-# WHITE BACKGROUND + BOLD TYPOGRAPHY
-# =========================================================
+# =====================================================
+# GLOBAL DESIGN
+# =====================================================
 
 st.markdown(
     """
     <style>
 
-    /* =========================================
-       APPLICATION BACKGROUND
-    ========================================= */
-
-    html,
-    body,
+    /* White application background */
     .stApp,
     [data-testid="stAppViewContainer"],
     [data-testid="stMain"],
@@ -50,54 +44,25 @@ st.markdown(
 
     .block-container {
         padding-top: 1.5rem !important;
-        padding-bottom: 2rem !important;
     }
 
-
-    /* =========================================
-       HIDE STREAMLIT TOP BAR
-    ========================================= */
-
-    header[data-testid="stHeader"] {
-        display: none !important;
-        height: 0 !important;
-        visibility: hidden !important;
-    }
-
-    [data-testid="stToolbar"] {
-        display: none !important;
-        visibility: hidden !important;
-        height: 0 !important;
-    }
-
-    [data-testid="stDecoration"] {
-        display: none !important;
-    }
-
+    /* Hide Streamlit top bar */
+    header[data-testid="stHeader"],
+    [data-testid="stToolbar"],
+    [data-testid="stDeployButton"],
+    [data-testid="stDecoration"],
     [data-testid="stStatusWidget"] {
         display: none !important;
-    }
-
-    [data-testid="stDeployButton"] {
-        display: none !important;
         visibility: hidden !important;
     }
 
-    #MainMenu {
-        display: none !important;
-        visibility: hidden !important;
-    }
-
+    #MainMenu,
     footer {
         display: none !important;
         visibility: hidden !important;
     }
 
-
-    /* =========================================
-       SIDEBAR
-    ========================================= */
-
+    /* Sidebar */
     [data-testid="stSidebar"],
     [data-testid="stSidebar"] > div:first-child {
         background-color: #FFFFFF !important;
@@ -107,59 +72,30 @@ st.markdown(
         border-right: 1px solid #E5E7EB !important;
     }
 
-    [data-testid="stSidebar"] p,
-    [data-testid="stSidebar"] span,
-    [data-testid="stSidebar"] label {
-        color: #172033 !important;
-        font-weight: 700 !important;
-    }
-
-
-    /* =========================================
-       HEADINGS
-    ========================================= */
-
-    h1 {
-        color: #111827 !important;
-        font-size: 28px !important;
-        font-weight: 900 !important;
-    }
-
-    h2 {
+    /* Headings */
+    h1, h2, h3, h4, h5, h6 {
         color: #111827 !important;
         font-weight: 800 !important;
     }
-
-    h3 {
-        color: #172033 !important;
-        font-weight: 800 !important;
-    }
-
-    h4, h5, h6 {
-        color: #172033 !important;
-        font-weight: 750 !important;
-    }
-
-
-    /* =========================================
-       GENERAL TEXT
-    ========================================= */
 
     p, label {
         color: #374151 !important;
         font-weight: 600 !important;
     }
 
+    /* Sidebar text */
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] label {
+        font-weight: 700 !important;
+        color: #172033 !important;
+    }
 
-    /* =========================================
-       SIDEBAR NAVIGATION
-    ========================================= */
-
+    /* Navigation */
     [data-testid="stSidebar"] [role="radiogroup"] label {
         background-color: #FFFFFF !important;
-        border-radius: 8px !important;
-        padding: 8px 10px !important;
-        margin-bottom: 5px !important;
+        border-radius: 8px;
+        padding: 8px;
         font-weight: 700 !important;
     }
 
@@ -167,31 +103,16 @@ st.markdown(
         background-color: #F3F4F6 !important;
     }
 
-
-    /* =========================================
-       BUTTONS
-    ========================================= */
-
+    /* Buttons */
     .stButton > button {
         background-color: #172033 !important;
         color: #FFFFFF !important;
         border: 1px solid #172033 !important;
         border-radius: 8px !important;
         font-weight: 800 !important;
-        padding: 8px 18px !important;
     }
 
-    .stButton > button:hover {
-        background-color: #26364F !important;
-        color: #FFFFFF !important;
-        border-color: #26364F !important;
-    }
-
-
-    /* =========================================
-       INPUT FIELDS
-    ========================================= */
-
+    /* Inputs */
     .stTextInput input,
     .stNumberInput input,
     .stDateInput input,
@@ -199,85 +120,38 @@ st.markdown(
         background-color: #FFFFFF !important;
         color: #172033 !important;
         border: 1px solid #D1D5DB !important;
-        border-radius: 7px !important;
         font-weight: 600 !important;
     }
 
-
-    /* =========================================
-       SELECT BOXES
-    ========================================= */
-
-    [data-baseweb="select"] > div {
-        background-color: #FFFFFF !important;
-        color: #172033 !important;
-        border-color: #D1D5DB !important;
-        font-weight: 700 !important;
-    }
-
-
-    /* =========================================
-       METRIC CARDS
-    ========================================= */
-
+    /* Metrics */
     [data-testid="stMetric"] {
         background-color: #FFFFFF !important;
         border: 1px solid #E5E7EB !important;
         border-radius: 10px !important;
         padding: 16px !important;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
     }
 
     [data-testid="stMetricLabel"] {
-        color: #4B5563 !important;
         font-weight: 700 !important;
+        color: #4B5563 !important;
     }
 
     [data-testid="stMetricValue"] {
-        color: #111827 !important;
         font-weight: 800 !important;
+        color: #111827 !important;
     }
 
-
-    /* =========================================
-       TABLES
-    ========================================= */
-
+    /* Tables */
     [data-testid="stDataFrame"],
     [data-testid="stTable"] {
         background-color: #FFFFFF !important;
     }
 
-
-    /* =========================================
-       TABS
-    ========================================= */
-
-    .stTabs [data-baseweb="tab"] {
-        color: #374151 !important;
-        font-weight: 700 !important;
-    }
-
-    .stTabs [aria-selected="true"] {
-        color: #172033 !important;
-        font-weight: 800 !important;
-    }
-
-
-    /* =========================================
-       EXPANDERS
-    ========================================= */
-
+    /* Expanders */
     [data-testid="stExpander"] {
         background-color: #FFFFFF !important;
         border: 1px solid #E5E7EB !important;
-        border-radius: 8px !important;
     }
-
-
-    /* =========================================
-       DIVIDERS
-    ========================================= */
 
     hr {
         border-color: #E5E7EB !important;
@@ -289,9 +163,9 @@ st.markdown(
 )
 
 
-# =========================================================
+# =====================================================
 # DATABASE INITIALIZATION
-# =========================================================
+# =====================================================
 
 @st.cache_resource
 def setup_database():
@@ -303,65 +177,52 @@ try:
     setup_database()
 
 except Exception as error:
-    st.error("Database initialization failed.")
+    st.error("FinanceFlow database initialization failed.")
     st.exception(error)
     st.stop()
 
 
-# =========================================================
+# =====================================================
+# NAVIGATION
+# =====================================================
+
+pages = {
+    "📊 Dashboard": show_dashboard,
+    "📒 General Ledger": show_general_ledger,
+    "📤 Accounts Payable": show_accounts_payable,
+    "📥 Accounts Receivable": show_accounts_receivable,
+    "🧾 Billing Management": show_billing,
+    "👥 Payroll Accounting": show_payroll,
+    "🔄 Finance Integration": show_integration,
+    "🛡️ Testing & Controls": show_testing
+}
+
+
+# =====================================================
 # SIDEBAR
-# =========================================================
+# =====================================================
 
 with st.sidebar:
 
-    # BRANDING
     st.markdown(
         """
         <div style="
-            padding: 12px 5px 20px 5px;
+            padding: 12px 5px 15px 5px;
             border-bottom: 1px solid #E5E7EB;
         ">
-            <h2 style="
-                color: #111827;
-                font-size: 25px;
-                font-weight: 900;
+            <p style="
+                font-size: 11px;
+                color: #6B7280;
+                font-weight: 800;
+                letter-spacing: 1px;
                 margin-bottom: 0;
             ">
-                💼 FinanceFlow
-            </h2>
+                MAIN MENU
+            </p>
         </div>
         """,
         unsafe_allow_html=True
     )
-
-    st.write("")
-
-    # MENU LABEL
-    st.markdown(
-        """
-        <p style="
-            color: #6B7280;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1px;
-        ">
-            MAIN MENU
-        </p>
-        """,
-        unsafe_allow_html=True
-    )
-
-    # NAVIGATION
-    pages = {
-        "📊 Dashboard": show_dashboard,
-        "📒 General Ledger": show_general_ledger,
-        "📤 Accounts Payable": show_accounts_payable,
-        "📥 Accounts Receivable": show_accounts_receivable,
-        "🧾 Billing Management": show_billing,
-        "👥 Payroll Accounting": show_payroll,
-        "🔄 Finance Integration": show_integration,
-        "🛡️ Testing & Controls": show_testing
-    }
 
     selected_page = st.radio(
         "Navigation",
@@ -370,23 +231,20 @@ with st.sidebar:
     )
 
     st.write("")
-    st.write("")
 
-    # COMPANY INFORMATION
     st.markdown(
         f"""
         <div style="
-            background-color: #F9FAFB;
+            background: #F9FAFB;
             border: 1px solid #E5E7EB;
             border-radius: 9px;
             padding: 12px;
         ">
-
             <p style="
                 font-size: 11px;
                 color: #6B7280;
-                margin-bottom: 4px;
                 font-weight: 800;
+                margin-bottom: 5px;
             ">
                 COMPANY
             </p>
@@ -394,61 +252,36 @@ with st.sidebar:
             <p style="
                 font-size: 14px;
                 color: #111827;
-                margin-bottom: 12px;
                 font-weight: 800;
+                margin-bottom: 0;
             ">
                 {COMPANY_NAME}
             </p>
-
-            <p style="
-                font-size: 11px;
-                color: #6B7280;
-                margin-bottom: 4px;
-                font-weight: 700;
-            ">
-                SYSTEM STATUS
-            </p>
-
-            <p style="
-                font-size: 12px;
-                color: #15803D;
-                margin-bottom: 0;
-                font-weight: 800;
-            ">
-                ● System Online
-            </p>
-
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    st.write("")
 
-    st.caption("FinanceFlow | Portfolio Project")
-    st.caption("SAP S/4HANA-inspired Finance Simulator")
-
-
-# =========================================================
-# MAIN HEADER
-# =========================================================
+# =====================================================
+# MAIN HEADER - ONLY ONCE
+# =====================================================
 
 st.markdown(
-    f"""
+    """
     <div style="
-        background-color: #FFFFFF;
+        background: #FFFFFF;
         padding: 5px 0 18px 0;
         border-bottom: 1px solid #E5E7EB;
         margin-bottom: 22px;
     ">
-
         <h1 style="
             color: #111827;
             font-size: 28px;
             font-weight: 900;
             margin-bottom: 5px;
         ">
-            {APP_TITLE}
+            FinanceFlow
         </h1>
 
         <p style="
@@ -459,25 +292,22 @@ st.markdown(
         ">
             Enterprise Finance Management System
         </p>
-
     </div>
     """,
     unsafe_allow_html=True
 )
 
 
-# =========================================================
-# PAGE ROUTING
-# =========================================================
+# =====================================================
+# DISPLAY SELECTED MODULE
+# =====================================================
 
-page_function = pages[selected_page]
-
-page_function()
+pages[selected_page]()
 
 
-# =========================================================
+# =====================================================
 # FOOTER
-# =========================================================
+# =====================================================
 
 st.markdown(
     """
@@ -491,8 +321,6 @@ st.markdown(
         font-weight: 700;
         padding: 8px;
     ">
-        FinanceFlow | Enterprise Finance Management System
-        <br>
         Educational SAP S/4HANA-inspired Finance Simulator
     </div>
     """,
